@@ -1,0 +1,148 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MIoTLab{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --color-background: oklch(100% 0 0);
+            --color-foreground: oklch(9.8% 0.0016 286.75);
+            --color-card: oklch(100% 0 0);
+            --color-card-foreground: oklch(9.8% 0.0016 286.75);
+            --color-primary: oklch(11.2% 0.0079 286.75);
+            --color-primary-foreground: oklch(98% 0.0011 286.75);
+            --color-muted: oklch(96.1% 0.0011 286.75);
+            --color-muted-foreground: oklch(40% 0.0018 286.75);
+            --color-border: oklch(91.4% 0.009 286.75);
+        }
+        
+        .dark {
+            --color-background: oklch(1.5% 0 0);
+            --color-foreground: oklch(98% 0 0);
+            --color-card: oklch(4% 0 0);
+            --color-card-foreground: oklch(98% 0 0);
+            --color-primary: oklch(98% 0 0);
+            --color-primary-foreground: oklch(1.5% 0 0);
+            --color-muted: oklch(10% 0 0);
+            --color-muted-foreground: oklch(71% 0 0);
+            --color-border: oklch(25% 0 0);
+        }
+        
+        body {
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+        }
+        
+        .section-inverted {
+            background-color: var(--color-foreground);
+            color: var(--color-background);
+        }
+
+        /* Django Form Styling */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="url"],
+        textarea,
+        select {
+            @apply block w-full px-3 py-2 border rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors;
+        }
+
+        input[type="file"] {
+            @apply block w-full text-sm;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            @apply rounded border-gray-300;
+        }
+
+        .errorlist {
+            @apply list-none p-0 m-0 text-red-600 text-sm;
+        }
+
+        .errorlist li {
+            @apply mb-2;
+        }
+
+        .invalid-feedback {
+            @apply text-red-600 text-sm mt-1 block;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+    <!-- Skip to content link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 bg-blue-600 text-white px-4 py-2 rounded-md font-medium">
+        콘텐츠로 건너뛰기
+    </a>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div class="container max-w-5xl mx-auto px-4 sm:px-6 flex h-14 items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <a href="/" class="text-xl font-bold text-blue-600 hover:text-blue-700 transition-colors">
+                    MIoTLab
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a href="{% url 'index' %}" class="text-foreground/60 hover:text-foreground/80 transition-colors">Home</a>
+                <a href="{% url 'member_list' %}" class="text-foreground/60 hover:text-foreground/80 transition-colors">Members</a>
+                <a href="{% url 'gallery_list' %}" class="text-foreground/60 hover:text-foreground/80 transition-colors">Galleries</a>
+                <a href="{% url 'news_list' %}" class="text-foreground/60 hover:text-foreground/80 transition-colors">News</a>
+                <a href="{% url 'project_list' %}" class="text-foreground/60 hover:text-foreground/80 transition-colors">Projects</a>
+                <a href="{% url 'research' %}" class="text-foreground/60 hover:text-foreground/80 transition-colors">Research</a>
+            </nav>
+
+            <!-- Auth Links & Language Switcher -->
+            <div class="flex items-center gap-4">
+                <!-- Language Switcher -->
+                <div class="relative group">
+                    <button class="flex items-center gap-1 text-foreground/60 hover:text-foreground/80 transition-colors px-2 py-1">
+                        🌐
+                    </button>
+                    
+                    <!-- Dropdown Menu -->
+                    <div class="absolute right-0 mt-0 w-32 rounded-lg border bg-card shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <a href="{% url 'set_language' 'ko' %}" class="block px-4 py-2 text-sm text-foreground hover:bg-muted rounded-t-lg transition-colors">
+                            🇰🇷 한국어
+                        </a>
+                        <a href="{% url 'set_language' 'en' %}" class="block px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors border-t">
+                            🇺🇸 English
+                        </a>
+                    </div>
+                </div>
+
+                {% if user.is_authenticated %}
+                    <span class="text-sm text-foreground/60">{{ user.username }}</span>
+                    <a href="{% url 'logout' %}" class="text-sm text-foreground/60 hover:text-foreground/80 transition-colors">{% trans "Logout" %}</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-sm bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">{% trans "Login" %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t bg-background">
+        <div class="container max-w-5xl mx-auto px-4 sm:px-6 py-12">
+            <!-- Footer Bottom -->
+            <div class="flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground">
+                <p>&copy; 2026 MIoTLab. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Members - MIoTLab{% endblock %}
+
+{% block content %}
+<div class="container max-w-2xl mx-auto px-4 sm:px-6 py-12">
+    <h1 class="text-3xl md:text-4xl font-bold mb-8">{{ title }}</h1>
+
+    <div class="rounded-lg border bg-card p-6 md:p-8">
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <!-- Name -->
+            <div>
+                <label for="id_name" class="block text-sm font-medium mb-2">Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                <div class="invalid-feedback">{{ form.name.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- English Name -->
+            <div>
+                <label for="id_en_name" class="block text-sm font-medium mb-2">English Name</label>
+                {{ form.en_name }}
+                {% if form.en_name.errors %}
+                <div class="invalid-feedback">{{ form.en_name.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label for="id_email" class="block text-sm font-medium mb-2">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <div class="invalid-feedback">{{ form.email.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Profile Image -->
+            <div>
+                <label for="id_profile_image" class="block text-sm font-medium mb-2">Profile Image</label>
+                {{ form.profile_image }}
+                {% if form.profile_image.errors %}
+                <div class="invalid-feedback">{{ form.profile_image.errors }}</div>
+                {% endif %}
+                <p class="text-xs text-muted-foreground mt-2">JPG, PNG 이미지 파일</p>
+            </div>
+
+            <!-- History -->
+            <div>
+                <label for="id_history" class="block text-sm font-medium mb-2">History</label>
+                {{ form.history }}
+                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["item1", "item2"]</p>
+                {% if form.history.errors %}
+                <div class="invalid-feedback">{{ form.history.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Personal Website -->
+            <div>
+                <label for="id_personal_website" class="block text-sm font-medium mb-2">Personal Website</label>
+                {{ form.personal_website }}
+                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["url1", "url2"]</p>
+                {% if form.personal_website.errors %}
+                <div class="invalid-feedback">{{ form.personal_website.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Research Interests -->
+            <div>
+                <label for="id_research_interests" class="block text-sm font-medium mb-2">Research Interests</label>
+                {{ form.research_interests }}
+                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["interest1", "interest2"]</p>
+                {% if form.research_interests.errors %}
+                <div class="invalid-feedback">{{ form.research_interests.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Projects -->
+            <div>
+                <label for="id_projects" class="block text-sm font-medium mb-2">Projects</label>
+                {{ form.projects }}
+                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["project1", "project2"]</p>
+                {% if form.projects.errors %}
+                <div class="invalid-feedback">{{ form.projects.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Awards -->
+            <div>
+                <label for="id_awards" class="block text-sm font-medium mb-2">Awards</label>
+                {{ form.awards }}
+                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["award1", "award2"]</p>
+                {% if form.awards.errors %}
+                <div class="invalid-feedback">{{ form.awards.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-3 pt-4 border-t">
+                <button type="submit" class="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors font-semibold">
+                    Save
+                </button>
+                <a href="{% url 'member_list' %}" class="px-4 py-2 rounded-md border bg-background hover:bg-muted transition-colors">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

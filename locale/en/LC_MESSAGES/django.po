@@ -1,0 +1,71 @@
+# English translations for MIoTLab project.
+# Copyright (C) 2026 MIoTLab
+# This file is distributed under the same license as the MIoTLab package.
+# Translators, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MIoTLab 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-04 22:40+0900\n"
+"PO-Revision-Date: 2026-05-04 22:40+0900\n"
+"Last-Translator: MIoTLab Team\n"
+"Language-Team: English <en@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\templates\index.html:4
+msgid "Home"
+msgstr "Home"
+
+#: .\templates\index.html:16
+msgid "Innovative mobility IoT technology research through"
+msgstr "Through innovative mobile IoT technology research"
+
+#: .\templates\index.html:19
+msgid "Implementing the smart world of the future"
+msgstr "Implementing the smart world of the future"
+
+#: .\templates\index.html:24
+msgid "View Research Areas"
+msgstr "View Research Areas"
+
+#: .\templates\index.html:27
+msgid "Team Introduction"
+msgstr "Team Introduction"
+
+#: .\templates\index.html:39
+msgid "Research Projects"
+msgstr "Research Projects"
+
+#: .\templates\index.html:43 .\templates\members\member_list.html:11
+msgid "Team Members"
+msgstr "Team Members"
+
+#: .\templates\index.html:53
+msgid "News"
+msgstr "News"
+
+#: .\templates\index.html:55
+msgid "Check all the latest news and updates from our lab"
+msgstr "Check all the latest news and updates from our lab"
+
+#: .\templates\members\member_list.html:60
+msgid "No members found."
+msgstr "No members found."
+
+#: .\templates\research.html:10
+msgid "Research Areas"
+msgstr "Research Areas"
+
+#: .\templates\research.html:12
+msgid ""
+"MIoTLab is a research lab that develops innovative solutions by combining "
+"mobility software and IoT technology."
+msgstr "MIoTLab is a research lab that develops innovative solutions by combining mobilty software and IoT technology."
+
+#: .\templates\research.html:23
+msgid "Key Research Areas"
+msgstr "Key Research Areas"

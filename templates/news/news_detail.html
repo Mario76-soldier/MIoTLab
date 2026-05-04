@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ news.title }} - News - MIoTLab{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1>{{ news.title }}</h1>
+        <p class="text-muted">Published: {{ news.published_date }}</p>
+    </div>
+    {% if user.is_superuser %}
+    <div>
+        <a href="{% url 'news_update' news.pk %}" class="btn btn-warning">Edit</a>
+        <form method="post" action="{% url 'news_delete' news.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this news?')">Delete</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <p style="white-space: pre-wrap;">{{ news.title }}</p>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'news_list' %}" class="btn btn-secondary">Back to News</a>
+</div>
+{% endblock %}

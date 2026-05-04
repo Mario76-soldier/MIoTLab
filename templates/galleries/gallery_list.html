@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Galleries - MIoTLab{% endblock %}
+
+{% block content %}
+<div class="container max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+            <h1 class="text-3xl md:text-4xl font-bold">Galleries</h1>
+        </div>
+        {% if user.is_authenticated and user.is_superuser %}
+        <a href="{% url 'gallery_create' %}" class="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors font-semibold">
+            + Add Gallery
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for gallery in galleries %}
+        <div class="rounded-lg border bg-card p-6 hover:shadow-lg transition-all duration-300">
+            <h3 class="font-semibold text-lg mb-2">{{ gallery.title }}</h3>
+            <p class="text-sm text-muted-foreground mb-1">{{ gallery.images.count }} 장</p>
+            <p class="text-xs text-muted-foreground mb-4">{{ gallery.published_date|date:"Y-m-d" }}</p>
+            
+            <div class="flex gap-2 flex-wrap">
+                <a href="{% url 'gallery_detail' gallery.pk %}" class="text-sm px-3 py-1 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+                    보기
+                </a>
+                {% if user.is_superuser %}
+                <a href="{% url 'gallery_update' gallery.pk %}" class="text-sm px-3 py-1 rounded-md border bg-background hover:bg-muted transition-colors">
+                    수정
+                </a>
+                <form method="post" action="{% url 'gallery_delete' gallery.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="text-sm px-3 py-1 rounded-md bg-red-600 text-white hover:bg-red-700 transition-colors" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-12">
+            <p class="text-muted-foreground">갤러리가 없습니다.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

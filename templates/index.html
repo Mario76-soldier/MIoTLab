@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Home" %} - MIoTLab{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="py-24 md:py-32 px-6">
+    <div class="container max-w-4xl mx-auto text-center">
+        <div class="mb-8 animate-fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+                Mobility IoT
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400"> Laboratory</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-muted-foreground mb-4 max-w-2xl mx-auto leading-relaxed">
+                {% trans "Innovative mobility IoT technology research through" %}
+            </p>
+            <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                {% trans "Implementing the smart world of the future" %}
+            </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+            <a href="{% url 'research' %}" class="px-8 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all duration-300 hover:shadow-lg hover:scale-105">
+                {% trans "View Research Areas" %}
+            </a>
+            <a href="{% url 'member_list' %}" class="px-8 py-3 rounded-lg border bg-background hover:bg-muted font-semibold transition-all duration-300">
+                {% trans "Team Introduction" %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 md:py-20 px-6 bg-muted">
+    <div class="container max-w-5xl mx-auto">
+        <div class="grid grid-cols-4 gap-6 md:gap-12">
+            <div class="text-center">
+                <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">10</div>
+                <p class="text-sm md:text-base text-muted-foreground">{% trans "Research Projects" %}</p>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">1</div>
+                <p class="text-sm md:text-base text-muted-foreground">{% trans "Team Members" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Features -->
+<section class="py-20 md:py-28 px-6">
+    <div class="container max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">{% trans "News" %}</h2>
+            <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                {% trans "Check all the latest news and updates from our lab" %}
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+        </div>
+    </div>
+</section>
+{% endblock %}
