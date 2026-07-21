@@ -1,13 +1,19 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
 from django.views.decorators.http import require_http_methods
 from django.utils import translation
 from django.conf import settings
 from django.views.i18n import set_language as django_set_language
 
+from projects.models import Project
+from members.models import Member
+
 def index(request):
     """Home page"""
-    return render(request, 'index.html')
+    context = {
+        'project_count': Project.objects.count(),
+        'member_count': Member.objects.count(),
+    }
+    return render(request, 'index.html', context)
 
 def research(request):
     """Research page"""

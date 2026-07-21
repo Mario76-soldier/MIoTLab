@@ -1,19 +1,27 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}Galleries - MIoTLab{% endblock %}
 
 {% block content %}
-<div class="container max-w-5xl mx-auto px-4 sm:px-6 py-12">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-        <div>
-            <h1 class="text-3xl md:text-4xl font-bold">Galleries</h1>
-        </div>
-        {% if user.is_authenticated and user.is_superuser %}
+<!-- Hero Section -->
+<section class="py-16 md:py-20 px-6 bg-gradient-to-br from-blue-600/10 to-transparent">
+    <div class="container max-w-5xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{% trans "Galleries" %}</h1>
+        <p class="text-lg text-muted-foreground max-w-3xl">
+            {% trans "Browse photos and key moments from MIoTLab's research activities and lab life." %}
+        </p>
+    </div>
+</section>
+
+<div class="container max-w-5xl mx-auto px-4 sm:px-6 py-16">
+    {% if user.is_authenticated and user.is_superuser %}
+    <div class="flex justify-end mb-8">
         <a href="{% url 'gallery_create' %}" class="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors font-semibold">
             + Add Gallery
         </a>
-        {% endif %}
     </div>
+    {% endif %}
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for gallery in galleries %}

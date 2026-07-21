@@ -4,18 +4,24 @@
 {% block title %}Members - MIoTLab{% endblock %}
 
 {% block content %}
-<div class="container max-w-5xl mx-auto px-4 sm:px-6 py-12">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-        <div>
-            <h1 class="text-3xl md:text-4xl font-bold">{% translate "Team Members" %}</h1>
-        </div>
-        {% if user.is_authenticated and user.is_superuser %}
+<!-- Hero Section -->
+<section class="py-16 md:py-20 px-6 bg-gradient-to-br from-blue-600/10 to-transparent">
+    <div class="container max-w-5xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{% translate "Team Members" %}</h1>
+        <p class="text-lg text-muted-foreground max-w-3xl">
+            {% translate "Meet the members of MIoTLab who research and develop innovative solutions by combining mobility software and IoT technology." %}
+        </p>
+    </div>
+</section>
+
+<div class="container max-w-5xl mx-auto px-4 sm:px-6 py-16">
+    {% if user.is_authenticated and user.is_superuser %}
+    <div class="flex justify-end mb-8">
         <a href="{% url 'member_create' %}" class="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors font-semibold">
             + Add Member
         </a>
-        {% endif %}
     </div>
+    {% endif %}
 
     <!-- Members Grid -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

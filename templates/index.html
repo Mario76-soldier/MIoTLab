@@ -5,7 +5,7 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="py-24 md:py-32 px-6">
+<section class="py-24 md:py-32 px-6 bg-gradient-to-br from-blue-600/10 to-transparent">
     <div class="container max-w-4xl mx-auto text-center">
         <div class="mb-8 animate-fade-in-up">
             <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
@@ -33,13 +33,13 @@
 <!-- Stats Section -->
 <section class="py-16 md:py-20 px-6 bg-muted">
     <div class="container max-w-5xl mx-auto">
-        <div class="grid grid-cols-4 gap-6 md:gap-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-12 justify-items-center max-w-2xl mx-auto">
             <div class="text-center">
-                <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">10</div>
+                <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">{{ project_count }}</div>
                 <p class="text-sm md:text-base text-muted-foreground">{% trans "Research Projects" %}</p>
             </div>
             <div class="text-center">
-                <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">1</div>
+                <div class="text-3xl md:text-4xl font-bold text-blue-600 mb-2">{{ member_count }}</div>
                 <p class="text-sm md:text-base text-muted-foreground">{% trans "Team Members" %}</p>
             </div>
         </div>

@@ -5,8 +5,7 @@ from .models import News
 class NewsForm(forms.ModelForm):
     class Meta:
         model = News
-        fields = ['title', 'published_date']
+        fields = ['title']
         widgets = {
-            'title': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
-            'published_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'title': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': '예: MIoTLab, 2026 IoT 학회 Best Paper Award 수상'}),
         }

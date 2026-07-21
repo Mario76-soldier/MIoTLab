@@ -12,7 +12,7 @@
             
             <!-- Name -->
             <div>
-                <label for="id_name" class="block text-sm font-medium mb-2">Name</label>
+                <label for="id_name" class="block text-base font-semibold mb-2">Name</label>
                 {{ form.name }}
                 {% if form.name.errors %}
                 <div class="invalid-feedback">{{ form.name.errors }}</div>
@@ -21,7 +21,7 @@
 
             <!-- English Name -->
             <div>
-                <label for="id_en_name" class="block text-sm font-medium mb-2">English Name</label>
+                <label for="id_en_name" class="block text-base font-semibold mb-2">English Name</label>
                 {{ form.en_name }}
                 {% if form.en_name.errors %}
                 <div class="invalid-feedback">{{ form.en_name.errors }}</div>
@@ -30,7 +30,7 @@
 
             <!-- Email -->
             <div>
-                <label for="id_email" class="block text-sm font-medium mb-2">Email</label>
+                <label for="id_email" class="block text-base font-semibold mb-2">Email</label>
                 {{ form.email }}
                 {% if form.email.errors %}
                 <div class="invalid-feedback">{{ form.email.errors }}</div>
@@ -39,7 +39,7 @@
 
             <!-- Profile Image -->
             <div>
-                <label for="id_profile_image" class="block text-sm font-medium mb-2">Profile Image</label>
+                <label for="id_profile_image" class="block text-base font-semibold mb-2">Profile Image</label>
                 {{ form.profile_image }}
                 {% if form.profile_image.errors %}
                 <div class="invalid-feedback">{{ form.profile_image.errors }}</div>
@@ -49,7 +49,7 @@
 
             <!-- History -->
             <div>
-                <label for="id_history" class="block text-sm font-medium mb-2">History</label>
+                <label for="id_history" class="block text-base font-semibold mb-2">History</label>
                 {{ form.history }}
                 <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["item1", "item2"]</p>
                 {% if form.history.errors %}
@@ -59,7 +59,7 @@
 
             <!-- Personal Website -->
             <div>
-                <label for="id_personal_website" class="block text-sm font-medium mb-2">Personal Website</label>
+                <label for="id_personal_website" class="block text-base font-semibold mb-2">Personal Website</label>
                 {{ form.personal_website }}
                 <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["url1", "url2"]</p>
                 {% if form.personal_website.errors %}
@@ -69,7 +69,7 @@
 
             <!-- Research Interests -->
             <div>
-                <label for="id_research_interests" class="block text-sm font-medium mb-2">Research Interests</label>
+                <label for="id_research_interests" class="block text-base font-semibold mb-2">Research Interests</label>
                 {{ form.research_interests }}
                 <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["interest1", "interest2"]</p>
                 {% if form.research_interests.errors %}
@@ -79,7 +79,7 @@
 
             <!-- Projects -->
             <div>
-                <label for="id_projects" class="block text-sm font-medium mb-2">Projects</label>
+                <label for="id_projects" class="block text-base font-semibold mb-2">Projects</label>
                 {{ form.projects }}
                 <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["project1", "project2"]</p>
                 {% if form.projects.errors %}
@@ -89,7 +89,7 @@
 
             <!-- Awards -->
             <div>
-                <label for="id_awards" class="block text-sm font-medium mb-2">Awards</label>
+                <label for="id_awards" class="block text-base font-semibold mb-2">Awards</label>
                 {{ form.awards }}
                 <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["award1", "award2"]</p>
                 {% if form.awards.errors %}

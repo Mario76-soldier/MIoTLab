@@ -38,14 +38,16 @@ def gallery_detail(request, pk):
 def gallery_create(request):
     """Create new gallery (Root only)"""
     if request.method == 'POST':
-        form = GalleryForm(request.POST)
+        form = GalleryForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            gallery = form.save()
+            for image_file in form.cleaned_data['images']:
+                GalleryImage.objects.create(gallery=gallery, image=image_file)
             messages.success(request, '갤러리가 생성되었습니다.')
             return redirect('gallery_list')
     else:
         form = GalleryForm()
-    
+
     return render(request, 'galleries/gallery_form.html', {'form': form, 'title': '갤러리 생성'})
 
 
@@ -54,16 +56,18 @@ def gallery_create(request):
 def gallery_update(request, pk):
     """Update gallery (Root only)"""
     gallery = get_object_or_404(Gallery, pk=pk)
-    
+
     if request.method == 'POST':
-        form = GalleryForm(request.POST, instance=gallery)
+        form = GalleryForm(request.POST, request.FILES, instance=gallery)
         if form.is_valid():
-            form.save()
+            gallery = form.save()
+            for image_file in form.cleaned_data['images']:
+                GalleryImage.objects.create(gallery=gallery, image=image_file)
             messages.success(request, '갤러리가 수정되었습니다.')
             return redirect('gallery_detail', pk=pk)
     else:
         form = GalleryForm(instance=gallery)
-    
+
     return render(request, 'galleries/gallery_form.html', {'form': form, 'gallery': gallery, 'title': '갤러리 수정'})
 
 
