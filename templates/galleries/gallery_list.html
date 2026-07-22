@@ -25,24 +25,39 @@
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for gallery in galleries %}
-        <div class="rounded-lg border bg-card p-6 hover:shadow-lg transition-all duration-300">
-            <h3 class="font-semibold text-lg mb-2">{{ gallery.title }}</h3>
-            <p class="text-sm text-muted-foreground mb-1">{{ gallery.images.count }} 장</p>
-            <p class="text-xs text-muted-foreground mb-4">{{ gallery.published_date|date:"Y-m-d" }}</p>
+        <div class="group relative rounded-xl border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">
+            <a href="{% url 'gallery_detail' gallery.pk %}" class="absolute inset-0 z-0 rounded-xl" aria-label="{{ gallery.title }} detail"></a>
+            <div class="relative z-10 pointer-events-none bg-muted overflow-hidden flex items-center justify-center" style="aspect-ratio: 16 / 10;">
+                {% with gallery.images.all|first as preview_image %}
+                    {% if preview_image %}
+                    <img src="{{ preview_image.image.url }}" alt="{{ gallery.title }} preview" class="h-full w-auto max-w-none block transition-transform duration-300">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-4">
+                        <p class="text-xs text-white/80">Preview</p>
+                    </div>
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-muted-foreground">
+                        No Preview
+                    </div>
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <div class="relative z-10 pointer-events-none p-6">
+                <h3 class="font-semibold text-lg mb-2">{{ gallery.title }}</h3>
+                <p class="text-sm text-muted-foreground mb-1">{{ gallery.images.count }} images</p>
+                <p class="text-xs text-muted-foreground mb-4">{{ gallery.published_date|date:"Y-m-d" }}</p>
             
-            <div class="flex gap-2 flex-wrap">
-                <a href="{% url 'gallery_detail' gallery.pk %}" class="text-sm px-3 py-1 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors">
-                    보기
-                </a>
-                {% if user.is_superuser %}
-                <a href="{% url 'gallery_update' gallery.pk %}" class="text-sm px-3 py-1 rounded-md border bg-background hover:bg-muted transition-colors">
-                    수정
-                </a>
-                <form method="post" action="{% url 'gallery_delete' gallery.pk %}" style="display:inline;">
-                    {% csrf_token %}
-                    <button type="submit" class="text-sm px-3 py-1 rounded-md bg-red-600 text-white hover:bg-red-700 transition-colors" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</button>
-                </form>
-                {% endif %}
+                <div class="flex gap-2 flex-wrap pointer-events-auto">
+                    {% if user.is_superuser %}
+                    <a href="{% url 'gallery_update' gallery.pk %}" class="text-sm px-3 py-1 rounded-md border bg-background hover:bg-muted transition-colors">
+                        수정
+                    </a>
+                    <form method="post" action="{% url 'gallery_delete' gallery.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="text-sm px-3 py-1 rounded-md bg-red-600 text-white hover:bg-red-700 transition-colors" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</button>
+                    </form>
+                    {% endif %}
+                </div>
             </div>
         </div>
         {% empty %}

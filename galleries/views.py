@@ -21,7 +21,7 @@ def root_required(view_func):
 @require_http_methods(["GET"])
 def gallery_list(request):
     """List all galleries"""
-    galleries = Gallery.objects.all()
+    galleries = Gallery.objects.prefetch_related('images').all()
     return render(request, 'galleries/gallery_list.html', {'galleries': galleries})
 
 
@@ -29,7 +29,7 @@ def gallery_list(request):
 def gallery_detail(request, pk):
     """View gallery details with images"""
     gallery = get_object_or_404(Gallery, pk=pk)
-    images = gallery.images.all()
+    images = gallery.images.all().order_by('uploaded_at', 'pk')
     return render(request, 'galleries/gallery_detail.html', {'gallery': gallery, 'images': images})
 
 

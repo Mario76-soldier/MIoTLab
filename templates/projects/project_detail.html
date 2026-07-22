@@ -3,50 +3,42 @@
 {% block title %}{{ project.name }} - Projects - MIoTLab{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-start mb-4">
-    <div>
-        <h1>{{ project.name }}</h1>
-        <p class="text-muted">
-            {{ project.start_date }}
-            {% if project.end_date %}
-            ~ {{ project.end_date }}
-            {% else %}
-            ~ Present
+<div class="container max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
+        <div>
+            <p class="text-sm text-muted-foreground mb-2">
+                {{ project.start_date|date:"Y-m-d" }}
+                {% if project.end_date %}
+                - {{ project.end_date|date:"Y-m-d" }}
+                {% else %}
+                - Present
+                {% endif %}
+            </p>
+            <h1 class="text-3xl md:text-4xl font-bold">{{ project.name }}</h1>
+        </div>
+
+        <div class="flex gap-2 flex-wrap">
+            {% if user.is_superuser %}
+            <a href="{% url 'project_update' project.pk %}" class="px-4 py-2 rounded-md border bg-background hover:bg-muted transition-colors">Edit</a>
+            <form method="post" action="{% url 'project_delete' project.pk %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="px-4 py-2 rounded-md bg-red-600 text-white hover:bg-red-700 transition-colors" onclick="return confirm('Delete this project?')">Delete</button>
+            </form>
             {% endif %}
-        </p>
+            <a href="{% url 'project_list' %}" class="px-4 py-2 rounded-md border bg-background hover:bg-muted transition-colors">Back</a>
+        </div>
     </div>
-    {% if user.is_superuser %}
-    <div>
-        <a href="{% url 'project_update' project.pk %}" class="btn btn-warning">Edit</a>
-        <form method="post" action="{% url 'project_delete' project.pk %}" style="display:inline;">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this project?')">Delete</button>
-        </form>
+
+    <div class="rounded-2xl border bg-card p-6 md:p-8 mb-6">
+        <h2 class="text-lg font-semibold mb-4">Description</h2>
+        <p class="whitespace-pre-wrap text-muted-foreground">{{ project.description }}</p>
+    </div>
+
+    {% if project.link %}
+    <div class="rounded-2xl border bg-card p-6 md:p-8">
+        <h2 class="text-lg font-semibold mb-4">Link</h2>
+        <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-700 transition-colors break-all">{{ project.link }}</a>
     </div>
     {% endif %}
-</div>
-
-<div class="card mb-3">
-    <div class="card-header">
-        <h5 class="mb-0">Description</h5>
-    </div>
-    <div class="card-body">
-        <p style="white-space: pre-wrap;">{{ project.description }}</p>
-    </div>
-</div>
-
-{% if project.link %}
-<div class="card mb-3">
-    <div class="card-header">
-        <h5 class="mb-0">Link</h5>
-    </div>
-    <div class="card-body">
-        <a href="{{ project.link }}" target="_blank">{{ project.link }}</a>
-    </div>
-</div>
-{% endif %}
-
-<div class="mt-4">
-    <a href="{% url 'project_list' %}" class="btn btn-secondary">Back to Projects</a>
 </div>
 {% endblock %}

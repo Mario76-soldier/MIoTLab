@@ -9,7 +9,7 @@
         <div class="flex gap-6">
             {% if member.profile_image %}
             <div>
-                <img src="{{ member.profile_image.url }}" alt="{{ member.name }}" class="w-32 h-32 object-cover rounded-lg border">
+                <img src="{{ member.profile_image.url }}" alt="{{ member.name }}" class="w-32 h-32 object-cover object-top rounded-lg border block">
             </div>
             {% endif %}
             <div>
@@ -40,7 +40,7 @@
     {% if member.history %}
     <div class="rounded-lg border bg-card p-6 mb-6">
         <h3 class="font-semibold text-lg mb-4">History</h3>
-        <ul class="space-y-2">
+        <ul class="list-disc list-outside pl-5 space-y-2">
             {% for item in member.history %}
             <li class="text-muted-foreground">{{ item }}</li>
             {% endfor %}
@@ -52,7 +52,7 @@
     {% if member.research_interests %}
     <div class="rounded-lg border bg-card p-6 mb-6">
         <h3 class="font-semibold text-lg mb-4">Research Interests</h3>
-        <ul class="space-y-2">
+        <ul class="list-disc list-outside pl-5 space-y-2">
             {% for item in member.research_interests %}
             <li class="text-muted-foreground">{{ item }}</li>
             {% endfor %}
@@ -64,7 +64,7 @@
     {% if member.projects %}
     <div class="rounded-lg border bg-card p-6 mb-6">
         <h3 class="font-semibold text-lg mb-4">Projects</h3>
-        <ul class="space-y-2">
+        <ul class="list-disc list-outside pl-5 space-y-2">
             {% for item in member.projects %}
             <li class="text-muted-foreground">{{ item }}</li>
             {% endfor %}
@@ -76,7 +76,7 @@
     {% if member.awards %}
     <div class="rounded-lg border bg-card p-6 mb-6">
         <h3 class="font-semibold text-lg mb-4">Awards</h3>
-        <ul class="space-y-2">
+        <ul class="list-disc list-outside pl-5 space-y-2">
             {% for item in member.awards %}
             <li class="text-muted-foreground">{{ item }}</li>
             {% endfor %}
@@ -88,7 +88,7 @@
     {% if member.personal_website %}
     <div class="rounded-lg border bg-card p-6 mb-6">
         <h3 class="font-semibold text-lg mb-4">Personal Websites</h3>
-        <ul class="space-y-2">
+        <ul class="list-disc list-outside pl-5 space-y-2">
             {% for url in member.personal_website %}
             <li><a href="{{ url }}" target="_blank" class="text-blue-600 hover:text-blue-700">{{ url }}</a></li>
             {% endfor %}

@@ -26,11 +26,12 @@
     <!-- Members Grid -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for member in members %}
-        <div class="rounded-lg border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">
+        <div class="group relative mx-auto w-full max-w-[12rem] rounded-lg border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">
+            <a href="{% url 'member_detail' member.email %}" class="absolute inset-0 z-0 rounded-lg" aria-label="{{ member.name }} detail"></a>
             <!-- Image -->
-            <div class="relative h-48 bg-muted overflow-hidden">
+            <div class="relative z-10 pointer-events-none bg-muted overflow-hidden" style="height: 160px;">
                 {% if member.profile_image %}
-                    <img src="{{ member.profile_image.url }}" alt="{{ member.name }}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    <img src="{{ member.profile_image.url }}" alt="{{ member.name }}" class="w-full h-full object-cover object-top block transition-transform duration-300">
                 {% else %}
                     <div class="w-full h-full flex items-center justify-center text-muted-foreground">
                         No Image
@@ -39,16 +40,13 @@
             </div>
             
             <!-- Info -->
-            <div class="p-4">
+            <div class="relative z-10 pointer-events-none p-2">
                 <h3 class="font-semibold text-lg">{{ member.name }}</h3>
                 <p class="text-sm text-muted-foreground">{{ member.en_name }}</p>
                 <p class="text-xs text-muted-foreground mt-2">{{ member.email }}</p>
                 
                 <!-- Actions -->
-                <div class="mt-4 flex gap-2 flex-wrap">
-                    <a href="{% url 'member_detail' member.email %}" class="text-sm px-3 py-1 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors">
-                        View
-                    </a>
+                <div class="mt-4 flex gap-2 flex-wrap pointer-events-auto">
                     {% if user.is_superuser %}
                     <a href="{% url 'member_update' member.email %}" class="text-sm px-3 py-1 rounded-md border bg-background hover:bg-muted transition-colors">
                         Edit

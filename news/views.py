@@ -24,13 +24,6 @@ def news_list(request):
     return render(request, 'news/news_list.html', {'news_list': news_list})
 
 
-@require_http_methods(["GET"])
-def news_detail(request, pk):
-    """View news details"""
-    news = get_object_or_404(News, pk=pk)
-    return render(request, 'news/news_detail.html', {'news': news})
-
-
 @root_required
 @require_http_methods(["GET", "POST"])
 def news_create(request):
@@ -58,7 +51,7 @@ def news_update(request, pk):
         if form.is_valid():
             form.save()
             messages.success(request, '뉴스가 수정되었습니다.')
-            return redirect('news_detail', pk=pk)
+            return redirect('news_list')
     else:
         form = NewsForm(instance=news)
     

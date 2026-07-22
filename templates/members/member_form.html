@@ -2,6 +2,18 @@
 
 {% block title %}{{ title }} - Members - MIoTLab{% endblock %}
 
+{% block extra_css %}
+<style>
+    .list-builder textarea {
+        display: block;
+    }
+
+    .list-builder.is-enhanced textarea {
+        display: none;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="container max-w-2xl mx-auto px-4 sm:px-6 py-12">
     <h1 class="text-3xl md:text-4xl font-bold mb-8">{{ title }}</h1>
@@ -48,50 +60,70 @@
             </div>
 
             <!-- History -->
-            <div>
+            <div class="list-builder" data-list-builder data-input-type="text">
                 <label for="id_history" class="block text-base font-semibold mb-2">History</label>
                 {{ form.history }}
-                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["item1", "item2"]</p>
+                <div data-list-items class="space-y-3"></div>
+                <button type="button" data-list-add class="mt-3 inline-flex items-center gap-2 rounded-md border border-dashed px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 transition-colors">
+                    + Add item
+                </button>
+                <p class="text-xs text-muted-foreground mt-2">항목을 추가해 목록으로 입력할 수 있습니다.</p>
                 {% if form.history.errors %}
                 <div class="invalid-feedback">{{ form.history.errors }}</div>
                 {% endif %}
             </div>
 
             <!-- Personal Website -->
-            <div>
+            <div class="list-builder" data-list-builder data-input-type="url">
                 <label for="id_personal_website" class="block text-base font-semibold mb-2">Personal Website</label>
                 {{ form.personal_website }}
-                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["url1", "url2"]</p>
+                <div data-list-items class="space-y-3"></div>
+                <button type="button" data-list-add class="mt-3 inline-flex items-center gap-2 rounded-md border border-dashed px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 transition-colors">
+                    + Add item
+                </button>
+                <p class="text-xs text-muted-foreground mt-2">URL 항목을 추가할 수 있습니다.</p>
                 {% if form.personal_website.errors %}
                 <div class="invalid-feedback">{{ form.personal_website.errors }}</div>
                 {% endif %}
             </div>
 
             <!-- Research Interests -->
-            <div>
+            <div class="list-builder" data-list-builder data-input-type="text">
                 <label for="id_research_interests" class="block text-base font-semibold mb-2">Research Interests</label>
                 {{ form.research_interests }}
-                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["interest1", "interest2"]</p>
+                <div data-list-items class="space-y-3"></div>
+                <button type="button" data-list-add class="mt-3 inline-flex items-center gap-2 rounded-md border border-dashed px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 transition-colors">
+                    + Add item
+                </button>
+                <p class="text-xs text-muted-foreground mt-2">관심 연구 주제를 항목별로 입력하세요.</p>
                 {% if form.research_interests.errors %}
                 <div class="invalid-feedback">{{ form.research_interests.errors }}</div>
                 {% endif %}
             </div>
 
             <!-- Projects -->
-            <div>
+            <div class="list-builder" data-list-builder data-input-type="text">
                 <label for="id_projects" class="block text-base font-semibold mb-2">Projects</label>
                 {{ form.projects }}
-                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["project1", "project2"]</p>
+                <div data-list-items class="space-y-3"></div>
+                <button type="button" data-list-add class="mt-3 inline-flex items-center gap-2 rounded-md border border-dashed px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 transition-colors">
+                    + Add item
+                </button>
+                <p class="text-xs text-muted-foreground mt-2">프로젝트를 항목별로 추가하세요.</p>
                 {% if form.projects.errors %}
                 <div class="invalid-feedback">{{ form.projects.errors }}</div>
                 {% endif %}
             </div>
 
             <!-- Awards -->
-            <div>
+            <div class="list-builder" data-list-builder data-input-type="text">
                 <label for="id_awards" class="block text-base font-semibold mb-2">Awards</label>
                 {{ form.awards }}
-                <p class="text-xs text-muted-foreground mt-2">JSON 배열 형식: ["award1", "award2"]</p>
+                <div data-list-items class="space-y-3"></div>
+                <button type="button" data-list-add class="mt-3 inline-flex items-center gap-2 rounded-md border border-dashed px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 transition-colors">
+                    + Add item
+                </button>
+                <p class="text-xs text-muted-foreground mt-2">수상 이력을 항목별로 입력하세요.</p>
                 {% if form.awards.errors %}
                 <div class="invalid-feedback">{{ form.awards.errors }}</div>
                 {% endif %}
@@ -109,4 +141,98 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const builders = document.querySelectorAll('[data-list-builder]');
+
+    builders.forEach((builder) => {
+        const source = builder.querySelector('textarea');
+        const listContainer = builder.querySelector('[data-list-items]');
+        const addButton = builder.querySelector('[data-list-add]');
+        const inputType = builder.dataset.inputType || 'text';
+
+        if (!source || !listContainer || !addButton) {
+            return;
+        }
+
+        const getValuesFromSource = () => {
+            const rawValue = (source.value || '').trim();
+
+            if (!rawValue) {
+                return [];
+            }
+
+            try {
+                const parsedValue = JSON.parse(rawValue);
+                return Array.isArray(parsedValue) ? parsedValue : [rawValue];
+            } catch (error) {
+                return [rawValue];
+            }
+        };
+
+        const syncSource = () => {
+            const values = Array.from(listContainer.querySelectorAll('input'))
+                .map((input) => input.value.trim())
+                .filter((value) => value.length > 0);
+
+            source.value = JSON.stringify(values);
+        };
+
+        const createRow = (value = '') => {
+            const row = document.createElement('div');
+            row.className = 'flex gap-2 items-start';
+
+            const input = document.createElement('input');
+            input.type = inputType;
+            input.value = value;
+            input.placeholder = inputType === 'url' ? 'https://example.com' : '항목을 입력하세요';
+            input.className = 'flex-1';
+            input.addEventListener('input', syncSource);
+
+            const removeButton = document.createElement('button');
+            removeButton.type = 'button';
+            removeButton.textContent = 'Remove';
+            removeButton.className = 'shrink-0 rounded-md border px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors';
+            removeButton.addEventListener('click', () => {
+                if (listContainer.children.length === 1) {
+                    input.value = '';
+                    syncSource();
+                    return;
+                }
+
+                row.remove();
+                syncSource();
+            });
+
+            row.appendChild(input);
+            row.appendChild(removeButton);
+            listContainer.appendChild(row);
+        };
+
+        const initialValues = getValuesFromSource();
+        listContainer.innerHTML = '';
+
+        if (initialValues.length > 0) {
+            initialValues.forEach((value) => createRow(value));
+        } else {
+            createRow('');
+        }
+
+        source.hidden = true;
+        builder.classList.add('is-enhanced');
+        syncSource();
+
+        addButton.addEventListener('click', () => {
+            createRow('');
+            syncSource();
+        });
+
+        const form = builder.closest('form');
+        if (form) {
+            form.addEventListener('submit', syncSource);
+        }
+    });
+});
+</script>
 {% endblock %}

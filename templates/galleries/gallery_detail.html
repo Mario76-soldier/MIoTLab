@@ -2,55 +2,215 @@
 
 {% block title %}{{ gallery.title }} - Galleries - MIoTLab{% endblock %}
 
+{% block extra_css %}
+<style>
+    .gallery-carousel-track {
+        scroll-behavior: smooth;
+    }
+
+    .gallery-carousel-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery-carousel-track {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h1>{{ gallery.title }}</h1>
-        <p class="text-muted">Published: {{ gallery.published_date }}</p>
+<div class="container max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
+        <div>
+            <p class="text-sm text-muted-foreground mb-2">Published {{ gallery.published_date|date:"Y-m-d" }}</p>
+            <h1 class="text-3xl md:text-4xl font-bold">{{ gallery.title }}</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            {% if user.is_superuser %}
+            <a href="{% url 'gallery_image_upload' gallery.pk %}" class="px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors font-semibold">+ Add Image</a>
+            <a href="{% url 'gallery_update' gallery.pk %}" class="px-4 py-2 rounded-md border bg-background hover:bg-muted transition-colors">Edit</a>
+            <form method="post" action="{% url 'gallery_delete' gallery.pk %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="px-4 py-2 rounded-md bg-red-600 text-white hover:bg-red-700 transition-colors" onclick="return confirm('Delete this gallery?')">Delete</button>
+            </form>
+            {% endif %}
+            <a href="{% url 'gallery_list' %}" class="px-4 py-2 rounded-md border bg-background hover:bg-muted transition-colors">Back</a>
+        </div>
     </div>
-    {% if user.is_superuser %}
-    <div>
-        <a href="{% url 'gallery_update' gallery.pk %}" class="btn btn-warning">Edit</a>
-        <form method="post" action="{% url 'gallery_delete' gallery.pk %}" style="display:inline;">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this gallery?')">Delete</button>
-        </form>
+
+    {% if images %}
+    <div class="rounded-2xl border bg-card p-4 md:p-6 mb-6">
+        <div class="flex items-center gap-3">
+            <button type="button" id="gallery-prev" class="shrink-0 rounded-full border bg-background/90 backdrop-blur px-3 py-2 shadow hover:bg-muted transition-colors" aria-label="Previous image">‹</button>
+
+            <div class="flex-1 overflow-hidden rounded-xl border bg-muted">
+                <div id="gallery-carousel-track" class="gallery-carousel-track flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+                    {% for image in images %}
+                    <div class="min-w-full snap-center">
+                        <div class="relative aspect-[4/3] md:aspect-[16/10] bg-black">
+                            <img src="{{ image.image.url }}" alt="{{ gallery.title }} image {{ forloop.counter }}" class="w-full h-full object-contain bg-black">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button type="button" id="gallery-next" class="shrink-0 rounded-full border bg-background/90 backdrop-blur px-3 py-2 shadow hover:bg-muted transition-colors" aria-label="Next image">›</button>
+        </div>
+
+        <div class="mt-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <p class="text-sm text-muted-foreground"><span id="gallery-current-index">1</span> / {{ images|length }} images</p>
+            <button type="button" id="gallery-open-full" class="inline-flex items-center gap-2 px-4 py-2 rounded-md border bg-background hover:bg-muted transition-colors">
+                전체 보기
+            </button>
+        </div>
+
+        <div class="mt-4 grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+            {% for image in images %}
+            <button type="button" class="gallery-thumb overflow-hidden rounded-md border bg-muted aspect-square" data-gallery-thumb-index="{{ forloop.counter0 }}">
+                <img src="{{ image.image.url }}" alt="Thumbnail {{ forloop.counter }}" class="w-full h-full object-cover">
+            </button>
+            {% endfor %}
+        </div>
+
+        <div class="mt-4 rounded-lg border bg-background p-4">
+            <h3 class="font-semibold text-lg mb-3">Images</h3>
+            <ul class="list-disc list-outside pl-5 space-y-2">
+                {% for image in images %}
+                <li class="text-muted-foreground text-sm">
+                    Uploaded: {{ image.uploaded_at|date:"Y-m-d H:i" }}
+                    {% if user.is_superuser %}
+                    <form method="post" action="{% url 'gallery_image_delete' image.pk %}" class="inline ml-2">
+                        {% csrf_token %}
+                        <button type="submit" class="text-red-600 hover:text-red-700" onclick="return confirm('Delete this image?')">Delete</button>
+                    </form>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
     </div>
+    {% else %}
+    <div class="rounded-2xl border bg-card p-8 text-center text-muted-foreground">No images in this gallery.</div>
     {% endif %}
 </div>
 
-{% if user.is_superuser %}
-<div class="mb-4">
-    <a href="{% url 'gallery_image_upload' gallery.pk %}" class="btn btn-primary">+ Add Image</a>
-</div>
-{% endif %}
-
-{% if images %}
-<div class="row">
-    {% for image in images %}
-    <div class="col-md-6 col-lg-4 mb-4">
-        <div class="card">
-            <img src="{{ image.image.url }}" class="card-img-top" alt="Gallery image" style="height: 250px; object-fit: cover;">
-            <div class="card-body">
-                <p class="card-text"><small class="text-muted">Uploaded: {{ image.uploaded_at|date:"Y-m-d H:i" }}</small></p>
-            </div>
-            {% if user.is_superuser %}
-            <div class="card-footer bg-transparent">
-                <form method="post" action="{% url 'gallery_image_delete' image.pk %}" style="display:inline;">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this image?')">Delete</button>
-                </form>
-            </div>
-            {% endif %}
+<div id="gallery-full-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="relative w-full max-w-6xl rounded-2xl bg-background p-3 md:p-4 shadow-2xl">
+        <button type="button" id="gallery-close-full" class="absolute right-4 top-4 z-10 rounded-full border bg-background px-3 py-2 text-sm shadow hover:bg-muted transition-colors" aria-label="Close full view">Close</button>
+        <div class="overflow-hidden rounded-xl bg-black">
+            <img id="gallery-full-image" src="" alt="Gallery full view" class="w-full max-h-[85vh] object-contain bg-black">
         </div>
     </div>
-    {% endfor %}
 </div>
-{% else %}
-<div class="alert alert-info">No images in this gallery.</div>
-{% endif %}
 
-<div class="mt-4">
-    <a href="{% url 'gallery_list' %}" class="btn btn-secondary">Back to Galleries</a>
-</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('gallery-carousel-track');
+    const prevButton = document.getElementById('gallery-prev');
+    const nextButton = document.getElementById('gallery-next');
+    const currentIndexLabel = document.getElementById('gallery-current-index');
+    const thumbs = document.querySelectorAll('[data-gallery-thumb-index]');
+    const openFullButton = document.getElementById('gallery-open-full');
+    const modal = document.getElementById('gallery-full-modal');
+    const fullImage = document.getElementById('gallery-full-image');
+    const closeFullButton = document.getElementById('gallery-close-full');
+
+    if (!track) {
+        return;
+    }
+
+    const slides = Array.from(track.children);
+
+    const updateCarouselState = (index, shouldScroll = false) => {
+        const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        const slide = slides[safeIndex];
+
+        if (!slide) {
+            return;
+        }
+
+        if (shouldScroll) {
+            track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
+        }
+
+        if (currentIndexLabel) {
+            currentIndexLabel.textContent = String(safeIndex + 1);
+        }
+
+        thumbs.forEach((thumb) => {
+            const thumbIndex = Number(thumb.dataset.galleryThumbIndex);
+            thumb.classList.toggle('ring-2', thumbIndex === safeIndex);
+            thumb.classList.toggle('ring-blue-600', thumbIndex === safeIndex);
+        });
+
+        const image = slide.querySelector('img');
+        if (image && fullImage) {
+            fullImage.src = image.src;
+            fullImage.alt = image.alt;
+        }
+    };
+
+    const getCurrentIndex = () => {
+        const slideWidth = track.clientWidth || 1;
+        return Math.round(track.scrollLeft / slideWidth);
+    };
+
+    prevButton?.addEventListener('click', () => {
+        updateCarouselState(getCurrentIndex() - 1, true);
+    });
+
+    nextButton?.addEventListener('click', () => {
+        updateCarouselState(getCurrentIndex() + 1, true);
+    });
+
+    thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+            updateCarouselState(Number(thumb.dataset.galleryThumbIndex || 0), true);
+        });
+    });
+
+    track.addEventListener('scroll', () => {
+        updateCarouselState(getCurrentIndex(), false);
+    }, { passive: true });
+
+    openFullButton?.addEventListener('click', () => {
+        const activeIndex = getCurrentIndex();
+        const slide = slides[activeIndex];
+        const image = slide?.querySelector('img');
+
+        if (!image || !modal || !fullImage) {
+            return;
+        }
+
+        fullImage.src = image.src;
+        fullImage.alt = image.alt;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    });
+
+    const closeModal = () => {
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+    };
+
+    closeFullButton?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    });
+
+    if (slides.length > 0) {
+        updateCarouselState(0, false);
+    }
+});
+</script>
 {% endblock %}

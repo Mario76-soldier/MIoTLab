@@ -6,5 +6,4 @@ urlpatterns = [
     path('create/', views.news_create, name='news_create'),
     path('<int:pk>/edit/', views.news_update, name='news_update'),
     path('<int:pk>/delete/', views.news_delete, name='news_delete'),
-    path('<int:pk>/', views.news_detail, name='news_detail'),
 ]
