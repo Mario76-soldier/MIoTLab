@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MIoTLab{% endblock %}</title>
+    <script>
+        (function () {
+            const storedTheme = localStorage.getItem('miotlab-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const shouldUseDark = storedTheme ? storedTheme === 'dark' : prefersDark;
+            document.documentElement.classList.toggle('dark', shouldUseDark);
+            document.documentElement.style.colorScheme = shouldUseDark ? 'dark' : 'light';
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <style>
@@ -20,15 +29,15 @@
         }
         
         .dark {
-            --color-background: oklch(1.5% 0 0);
-            --color-foreground: oklch(98% 0 0);
-            --color-card: oklch(4% 0 0);
-            --color-card-foreground: oklch(98% 0 0);
-            --color-primary: oklch(98% 0 0);
-            --color-primary-foreground: oklch(1.5% 0 0);
-            --color-muted: oklch(10% 0 0);
-            --color-muted-foreground: oklch(71% 0 0);
-            --color-border: oklch(25% 0 0);
+            --color-background: oklch(38% 0 0);
+            --color-foreground: oklch(88% 0 0);
+            --color-card: oklch(41% 0 0);
+            --color-card-foreground: oklch(88% 0 0);
+            --color-primary: oklch(68% 0.012 250);
+            --color-primary-foreground: oklch(38% 0 0);
+            --color-muted: oklch(45% 0 0);
+            --color-muted-foreground: oklch(78% 0 0);
+            --color-border: oklch(33% 0 0);
         }
         
         body {
@@ -39,6 +48,14 @@
         .section-inverted {
             background-color: var(--color-foreground);
             color: var(--color-background);
+        }
+
+        html {
+            color-scheme: light;
+        }
+
+        html.dark {
+            color-scheme: dark;
         }
 
         /* Django Form Styling */
@@ -83,8 +100,8 @@
         .dark input[type="date"],
         .dark textarea,
         .dark select {
-            border-color: rgba(255, 255, 255, 0.22);
-            background-color: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.08);
+            background-color: rgba(255, 255, 255, 0.03);
         }
 
         input[type="file"] {
@@ -112,15 +129,15 @@
     </style>
     {% block extra_css %}{% endblock %}
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen flex flex-col antialiased transition-colors duration-200 overflow-x-hidden">
     <!-- Skip to content link -->
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 bg-blue-600 text-white px-4 py-2 rounded-md font-medium">
         콘텐츠로 건너뛰기
     </a>
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div class="container max-w-5xl mx-auto px-4 sm:px-6 flex h-14 items-center justify-between">
+    <header class="sticky top-0 z-50 w-full border-b" style="background-color: var(--color-background); border-color: var(--color-border);">
+        <div class="container max-w-5xl mx-auto px-4 sm:px-6 flex h-14 items-center justify-between gap-3">
             <!-- Logo -->
             <div class="flex items-center">
                 <a href="/" class="text-xl font-bold text-blue-600 hover:text-blue-700 transition-colors">
@@ -138,16 +155,19 @@
                 <a href="{% url 'research' %}" class="text-foreground/60 hover:text-foreground/80 transition-colors">Research</a>
             </nav>
 
-            <!-- Auth Links & Language Switcher -->
-            <div class="flex items-center gap-4">
-                <!-- Language Switcher -->
+            <!-- Desktop Actions -->
+            <div class="hidden md:flex items-center gap-3">
+                <button type="button" id="theme-toggle" class="flex items-center gap-2 text-sm text-foreground/60 hover:text-foreground/80 transition-colors px-2 py-1 rounded-md border border-transparent hover:border-border">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-label">Dark</span>
+                </button>
+
                 <div class="relative group">
                     <button class="flex items-center gap-1 text-foreground/60 hover:text-foreground/80 transition-colors px-2 py-1">
                         🌐
                     </button>
-                    
-                    <!-- Dropdown Menu -->
-                    <div class="absolute right-0 mt-0 w-32 rounded-lg border bg-card shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+
+                    <div class="absolute right-0 mt-0 w-32 rounded-lg border shadow-lg invisible opacity-0 group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50" style="background-color: var(--color-background); border-color: var(--color-border);">
                         <a href="{% url 'set_language' 'ko' %}" class="block px-4 py-2 text-sm text-foreground hover:bg-muted rounded-t-lg transition-colors">
                             🇰🇷 한국어
                         </a>
@@ -163,6 +183,43 @@
                 {% else %}
                     <a href="{% url 'login' %}" class="text-sm bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">{% trans "Login" %}</a>
                 {% endif %}
+            </div>
+
+            <!-- Mobile Actions -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button type="button" id="theme-toggle-mobile" class="flex items-center justify-center w-9 h-9 rounded-md border border-border text-sm">
+                    🌙
+                </button>
+                <button type="button" id="mobile-menu-toggle" class="flex items-center justify-center w-9 h-9 rounded-md border border-border text-sm" aria-controls="mobile-menu" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden hidden border-t" style="background-color: var(--color-background); border-color: var(--color-border);">
+            <div class="container max-w-5xl mx-auto px-4 sm:px-6 py-4 space-y-4" style="background-color: var(--color-background);">
+                <nav class="grid grid-cols-2 gap-2 text-sm">
+                    <a href="{% url 'index' %}" class="rounded-md border px-3 py-2 text-foreground/80 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">Home</a>
+                    <a href="{% url 'member_list' %}" class="rounded-md border px-3 py-2 text-foreground/80 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">Members</a>
+                    <a href="{% url 'gallery_list' %}" class="rounded-md border px-3 py-2 text-foreground/80 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">Galleries</a>
+                    <a href="{% url 'news_list' %}" class="rounded-md border px-3 py-2 text-foreground/80 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">News</a>
+                    <a href="{% url 'project_list' %}" class="rounded-md border px-3 py-2 text-foreground/80 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">Projects</a>
+                    <a href="{% url 'research' %}" class="rounded-md border px-3 py-2 text-foreground/80 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">Research</a>
+                </nav>
+
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                    <a href="{% url 'set_language' 'ko' %}" class="rounded-md border px-3 py-2 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">🇰🇷 한국어</a>
+                    <a href="{% url 'set_language' 'en' %}" class="rounded-md border px-3 py-2 hover:bg-muted transition-colors" style="background-color: var(--color-background); border-color: var(--color-border);">🇺🇸 English</a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    {% if user.is_authenticated %}
+                        <span class="text-sm text-foreground/60 flex-1 truncate">{{ user.username }}</span>
+                        <a href="{% url 'logout' %}" class="text-sm bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">{% trans "Logout" %}</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="text-sm bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors w-full text-center">{% trans "Login" %}</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </header>
@@ -181,5 +238,56 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            const html = document.documentElement;
+            const themeToggles = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')].filter(Boolean);
+            const themeIcons = document.querySelectorAll('.theme-icon');
+            const themeLabels = document.querySelectorAll('.theme-label');
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const syncThemeUi = (isDark) => {
+                themeIcons.forEach((icon) => {
+                    icon.textContent = isDark ? '☀️' : '🌙';
+                });
+                themeLabels.forEach((label) => {
+                    label.textContent = isDark ? 'Light' : 'Dark';
+                });
+                themeToggles.forEach((button) => {
+                    button.setAttribute('aria-pressed', String(isDark));
+                });
+            };
+
+            const applyTheme = (isDark) => {
+                html.classList.toggle('dark', isDark);
+                html.style.colorScheme = isDark ? 'dark' : 'light';
+                localStorage.setItem('miotlab-theme', isDark ? 'dark' : 'light');
+                syncThemeUi(isDark);
+            };
+
+            applyTheme(html.classList.contains('dark'));
+
+            themeToggles.forEach((button) => {
+                button.addEventListener('click', () => {
+                    applyTheme(!html.classList.contains('dark'));
+                });
+            });
+
+            mobileMenuToggle?.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            mobileMenu?.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

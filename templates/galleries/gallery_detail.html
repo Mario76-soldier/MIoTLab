@@ -5,16 +5,7 @@
 {% block extra_css %}
 <style>
     .gallery-carousel-track {
-        scroll-behavior: smooth;
-    }
-
-    .gallery-carousel-track::-webkit-scrollbar {
-        display: none;
-    }
-
-    .gallery-carousel-track {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+        transition: transform 0.3s ease;
     }
 </style>
 {% endblock %}
@@ -41,13 +32,13 @@
 
     {% if images %}
     <div class="rounded-2xl border bg-card p-4 md:p-6 mb-6">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-col gap-3 md:flex-row md:items-center">
             <button type="button" id="gallery-prev" class="shrink-0 rounded-full border bg-background/90 backdrop-blur px-3 py-2 shadow hover:bg-muted transition-colors" aria-label="Previous image">‹</button>
 
             <div class="flex-1 overflow-hidden rounded-xl border bg-muted">
-                <div id="gallery-carousel-track" class="gallery-carousel-track flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+                <div id="gallery-carousel-track" class="gallery-carousel-track flex w-full">
                     {% for image in images %}
-                    <div class="min-w-full snap-center">
+                    <div class="min-w-full shrink-0">
                         <div class="relative aspect-[4/3] md:aspect-[16/10] bg-black">
                             <img src="{{ image.image.url }}" alt="{{ gallery.title }} image {{ forloop.counter }}" class="w-full h-full object-contain bg-black">
                         </div>
@@ -122,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const slides = Array.from(track.children);
+    let activeIndex = 0;
 
     const updateCarouselState = (index, shouldScroll = false) => {
         const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
@@ -131,9 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        if (shouldScroll) {
-            track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
-        }
+        activeIndex = safeIndex;
+        track.style.transform = `translateX(-${safeIndex * 100}%)`;
 
         if (currentIndexLabel) {
             currentIndexLabel.textContent = String(safeIndex + 1);
@@ -152,28 +143,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const getCurrentIndex = () => {
-        const slideWidth = track.clientWidth || 1;
-        return Math.round(track.scrollLeft / slideWidth);
-    };
+    const getCurrentIndex = () => activeIndex;
 
     prevButton?.addEventListener('click', () => {
-        updateCarouselState(getCurrentIndex() - 1, true);
+        updateCarouselState(getCurrentIndex() - 1);
     });
 
     nextButton?.addEventListener('click', () => {
-        updateCarouselState(getCurrentIndex() + 1, true);
+        updateCarouselState(getCurrentIndex() + 1);
     });
 
     thumbs.forEach((thumb) => {
         thumb.addEventListener('click', () => {
-            updateCarouselState(Number(thumb.dataset.galleryThumbIndex || 0), true);
+            updateCarouselState(Number(thumb.dataset.galleryThumbIndex || 0));
         });
     });
-
-    track.addEventListener('scroll', () => {
-        updateCarouselState(getCurrentIndex(), false);
-    }, { passive: true });
 
     openFullButton?.addEventListener('click', () => {
         const activeIndex = getCurrentIndex();
@@ -209,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (slides.length > 0) {
-        updateCarouselState(0, false);
+        updateCarouselState(0);
     }
 });
 </script>
